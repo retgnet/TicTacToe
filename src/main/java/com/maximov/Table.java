@@ -56,6 +56,17 @@ public class Table {
         return checkColumns() || checkRows() || checkDiagonals();
     }
 
+    public boolean Draw(){
+        for (int i = 0; i < data.length; i++) {
+            for (int j = 0; j < data[1].length; j++) {
+                if(data[i][j] == EMPTY){
+                    return false;
+                }
+            }
+        }
+        return true;
+    }
+
     private boolean checkRows(){
         for (char[] datum : data) {
             if (datum[0] == datum[1] && datum[1] == datum[2] && datum[0] != EMPTY) return true;

@@ -1,4 +1,5 @@
 package com.maximov;
+
 import java.util.Scanner;
 
 
@@ -18,8 +19,8 @@ public class Main {
                 System.out.println("Столбец: ");
                 int x = scanner.nextInt();
 
-                inputCorrect = table.move(y,x);
-                if(!inputCorrect){
+                inputCorrect = table.move(y, x);
+                if (!inputCorrect) {
                     System.out.println("Неправильный ввод");
                 }
             } while (!inputCorrect);
@@ -28,6 +29,10 @@ public class Main {
                 System.out.println(table.getPreviousSymbol() + " Выиграл");
                 printData(table);
                 break;
+            }
+            if(table.Draw()){
+                System.out.println("Ничья!");
+                printData(table);
             }
 
         }
