@@ -36,12 +36,20 @@ public class Main {
                 }
             } while (!inputCorrect);
 
+            if (isWin(data)) {
+                System.out.println(symbol + " Выиграл");
+                printData(data);
+                break;
+            }
+
             if (symbol == CROSS) {
                 symbol = 'O';
             } else {
                 symbol = CROSS;
             }
         }
+
+        System.out.println("Игра окончена!");
 
     }
 
@@ -54,8 +62,8 @@ public class Main {
             if (data[0][i] == data[1][i] && data[1][i] == data[2][i] && data[0][i] != EMPTY) return true;
         }
 
-        if(data[0][0] == data[1][1] && data[1][1] == data[2][2] && data[0][0] != EMPTY) return true;
-        if(data[0][2] == data[1][1] && data[1][1] == data[2][0] && data[0][2] != EMPTY) return true;
+        if (data[0][0] == data[1][1] && data[1][1] == data[2][2] && data[0][0] != EMPTY) return true;
+        if (data[0][2] == data[1][1] && data[1][1] == data[2][0] && data[0][2] != EMPTY) return true;
 
 
         return false;
